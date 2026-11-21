@@ -12,6 +12,8 @@ AllEnchants:
       - smite
       - sweeping
       - unbreaking
+      - lunge
+      - breach
       Bow:
       - vanishing_curse
       - flame
@@ -40,6 +42,13 @@ AllEnchants:
       - loyalty
       - mending
       - riptide
+      - unbreaking
+      Mace:
+      - breach
+      - vanishing_curse
+      - density
+      - wind_burst
+      - mending
       - unbreaking
       Armor:
         Helmet:
@@ -89,9 +98,64 @@ AllEnchants:
         - soul_speed
         - thorns
         - unbreaking
+    Armor_Type:
+      Helmet:
+      - leather_helmet
+      - copper_helmet
+      - chainmail_helmet
+      - golden_helmet
+      - iron_helmet
+      - diamond_helmet
+      - netherite_helmet
+      - air
+      HelmetAndCosmetic:
+      - leather_helmet
+      - copper_helmet
+      - chainmail_helmet
+      - golden_helmet
+      - iron_helmet
+      - diamond_helmet
+      - netherite_helmet
+      - air
+      - creeper_head
+      - zombie_head
+      - piglin_head
+      - dragon_head
+      - skeleton_skull
+      - wither_skeleton_skull
+      - carved_pumpkin
+      - player_head
+      Chestplate:
+      - leather_chestplate
+      - copper_chestplate
+      - chainmail_chestplate
+      - golden_chestplate
+      - iron_chestplate
+      - diamond_chestplate
+      - netherite_chestplate
+      - air
+      Leggings:
+      - leather_leggings
+      - copper_leggings
+      - chainmail_leggings
+      - golden_leggings
+      - iron_leggings
+      - diamond_leggings
+      - netherite_leggings
+      - air
+      Boots:
+      - leather_boots
+      - copper_boots
+      - chainmail_boots
+      - golden_boots
+      - iron_boots
+      - diamond_boots
+      - netherite_boots
+      - air
     Weapons:
       swords:
       - wooden_sword
+      - copper_sword
       - stone_sword
       - iron_sword
       - golden_sword
@@ -99,11 +163,30 @@ AllEnchants:
       - netherite_sword
       axes:
       - wooden_axe
+      - copper_axe
       - stone_axe
       - iron_axe
       - golden_axe
       - diamond_axe
       - netherite_axe
+      spears:
+      - wooden_spear
+      - copper_spear
+      - stone_spear
+      - iron_spear
+      - golden_spear
+      - diamond_spear
+      - netherite_spear
+    Mounts:
+    - spider
+    - cave_spider
+    - chicken
+    - ZOMBIE_HORSE
+    - SKELETON_HORSE
+    - HORSE
+    - Mule
+    - Camel_Husk
+    - Camel
     Trims:
       Material:
       - AMETHYST
@@ -180,6 +263,7 @@ AllEnchants:
       - DashStrike
       - Sniper
       - BackStabber
+      - ShulkerBlast
     Names:
       First:
       - Abaddon
@@ -272,6 +356,7 @@ AllEnchants:
       - Worcasp
       - Wren
       - Wrex
+      - Xan
       - Xerxes
       - Yamel
       - Yanzu
@@ -305,9 +390,11 @@ AllEnchants:
       - of The End
       - of The Nether
       - of the Water
+      - of the Overworld
       - Outragous
       - Speedster
       - Stronghand
+      - that Endures
       - the Archaic
       - the Assassin
       - the Banana
@@ -507,6 +594,8 @@ AllEnchants:
       - Happened once, shame on me. Happens twice, shame on you!
       - Yeah, uh, no.
       - Wasn't going to work again, <player.name>!
+      - You're running out of options <player.name>!
+      - You have almost no options left!
       Fighting:
       - HA ha weakling!
       - I'll make your heaven harder than hell.
@@ -569,3 +658,7 @@ AllEnchants:
       - I am superior!
       - I've got you where I want you!
       - I'll do my best, while you do your worst!
+      - There is no way you can stop me!
+      - Just give it up.
+      - It is not looking good... for you.
+      - Ready to die, <player.name>?
