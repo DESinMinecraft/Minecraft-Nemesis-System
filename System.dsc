@@ -2,8 +2,8 @@ OrcGruntEquip:
     debug: false
     type: world
     events:
-        on husk||stray||ZOMBIFIED_PIGLIN||PIGLIN||WITHER_SKELETON||PIGLIN_BRUTE||DROWNED|ZOMBIE_VILLAGER||BOGGED spawns:
-        - define headgear <list[leather_helmet|chainmail_helmet|golden_helmet|iron_helmet|diamond_helmet|netherite_helmet|air].random>
+        on husk||stray||ZOMBIFIED_PIGLIN||PIGLIN||WITHER_SKELETON||PIGLIN_BRUTE||DROWNED|ZOMBIE_VILLAGER||BOGGED|PARCHED spawns:
+        - define headgear <script[AllEnchants].data_key[Armor_Type].get[Helmet].random>
         - if <[headgear]> !matches air:
 
             - define material <script[AllEnchants].data_key[Trims].get[Material].random>
@@ -16,7 +16,7 @@ OrcGruntEquip:
                     - define modifier <util.random.int[1].to[5]>
                     - equip <context.entity> head:<item[<[headgear]>].with[enchantments=<script[AllEnchants].data_key[Enchants].get[Armor].get[Helmet].random>,<[modifier]>]>
 
-        - define chestgear <list[leather_chestplate|chainmail_chestplate|golden_chestplate|iron_chestplate|diamond_chestplate|netherite_chestplate|AIR].random>
+        - define chestgear <script[AllEnchants].data_key[Armor_Type].get[Chestplate].random>
         - if <[chestgear]> !matches air:
 
             - define material <script[AllEnchants].data_key[Trims].get[Material].random>
@@ -30,7 +30,7 @@ OrcGruntEquip:
                     - equip <context.entity> chest:<item[<[chestgear]>].with[enchantments=<script[AllEnchants].data_key[Enchants].get[Armor].get[Chestplate].random>,<[modifier]>]>
 
 
-        - define leggear <list[leather_leggings|chainmail_leggings|golden_leggings|iron_leggings|diamond_leggings|netherite_leggings|AIR].random>
+        - define leggear <script[AllEnchants].data_key[Armor_Type].get[Leggings].random>
         - if <[leggear]> !matches air:
 
             - define material <script[AllEnchants].data_key[Trims].get[Material].random>
@@ -44,7 +44,7 @@ OrcGruntEquip:
                     - equip <context.entity> legs:<item[<[leggear]>].with[enchantments=<script[AllEnchants].data_key[Enchants].get[Armor].get[Leggings].random>,<[modifier]>]>
 
 
-        - define bootgear <list[leather_boots|chainmail_boots|golden_boots|iron_boots|diamond_boots|netherite_boots|AIR].random>
+        - define bootgear <script[AllEnchants].data_key[Armor_Type].get[Boots].random>
         - if <[bootgear]> !matches air:
 
             - define material <script[AllEnchants].data_key[Trims].get[Material].random>
@@ -64,7 +64,7 @@ OrcGruntEquip:
                     - mount <context.entity>|spider <context.location>
 
 
-        - if <context.entity> matches stray|bogged:
+        - if <context.entity> matches stray|bogged|parched:
             - if <util.random_chance[10]>:
                 - random:
                     - mount <context.entity>|phantom <context.location>
@@ -95,16 +95,18 @@ OrcGruntEquip:
         - random:
             - random:
                 - repeat 1:
-                    - define sword <script[AllEnchants].data_key[Weapons].get[swords].random>
-                    - equip <context.entity> hand:<[sword]>
+                    - define weapon <script[AllEnchants].data_key[Weapons].get[swords].random>
+                    - equip <context.entity> hand:<[weapon]>
                     - if <util.random_chance[18]>:
+                        - define weapon <script[AllEnchants].data_key[Weapons].get[spears].random>
+                        - equip <context.entity> hand:<[weapon]>
                         - equip <context.entity> offhand:<item[shield].with[base_color=<util.color_names.random>]>
                         - cast slow <context.entity> duration:infinite amplifier:0
                     - else:
                         - cast speed <context.entity> duration:infinite amplifier:0
                     - if <util.random_chance[8]>:
                         - define modifier <util.random.int[1].to[5]>
-                        - equip <context.entity> hand:<[sword]>[enchantments=<script[AllEnchants].data_key[Enchants].get[NormalMelee].random>,<[modifier]>]
+                        - equip <context.entity> hand:<[weapon]>[enchantments=<script[AllEnchants].data_key[Enchants].get[NormalMelee].random>,<[modifier]>]
             - random:
                 - repeat 1:
                     - define Axe <script[AllEnchants].data_key[Weapons].get[axes].random>
@@ -121,6 +123,15 @@ OrcGruntEquip:
                         - equip <context.entity> hand:trident[enchantments=<script[AllEnchants].data_key[Enchants].get[Trident].random>,<[modifier]>]
                     - else:
                         - equip <context.entity> hand:trident[enchantments=<script[AllEnchants].data_key[Enchants].get[NormalMelee].random>,<[modifier]>]
+            - repeat 1:
+                - equip <context.entity> hand:mace
+                - cast jump <context.entity> duration:infinite amplifier:0
+                - if <util.random_chance[8]>:
+                    - define modifier <util.random.int[1].to[5]>
+                    - if <util.random_chance[75]>:
+                        - equip <context.entity> hand:mace[enchantments=<script[AllEnchants].data_key[Enchants].get[Mace].random>,<[modifier]>]
+                    - else:
+                        - equip <context.entity> hand:mace[enchantments=<script[AllEnchants].data_key[Enchants].get[NormalMelee].random>,<[modifier]>]
 
 
 
@@ -128,7 +139,7 @@ OrcGruntSpearThrow:
     debug: false
     type: world
     events:
-        on husk||ZOMBIFIED_PIGLIN||PIGLIN||WITHER_SKELETON||STRAY||PIGLIN_BRUTE|ZOMBIE_VILLAGER|BOGGED targets entity:
+        on husk||ZOMBIFIED_PIGLIN||PIGLIN||WITHER_SKELETON||STRAY||PIGLIN_BRUTE|ZOMBIE_VILLAGER|BOGGED|parched targets entity:
 #        - if <context.target.is_player> && <context.entity.has_flag[Convert]>:
 #            - determine passively cancelled
         - if <context.entity.item_in_hand> matches trident:
@@ -216,7 +227,7 @@ PlayerStunAttack:
     debug: false
     type: world
     events:
-        on player right clicks husk|stray|iron_golem|spider|creeper|ZOMBIFIED_PIGLIN|ZOMBIE_VILLAGER|PIGLIN|MAGMA_CUBE|WITHER_SKELETON|NPC|PIGLIN_BRUTE|DROWNED|ENDERMAN|BOGGED:
+        on player right clicks husk|stray|iron_golem|spider|creeper|ZOMBIFIED_PIGLIN|ZOMBIE_VILLAGER|PIGLIN|MAGMA_CUBE|WITHER_SKELETON|NPC|PIGLIN_BRUTE|DROWNED|ENDERMAN|BOGGED|PARCHED:
         - ratelimit <player> 2s
         - if <player.item_in_hand> matches iron_ingot || <player.item_in_offhand> matches iron_ingot:
             - stop
@@ -505,7 +516,7 @@ NemesisMake:
     debug: false
     type: world
     events:
-        on player dies by:husk||stray||ZOMBIFIED_PIGLIN||PIGLIN||WITHER_SKELETON||DROWNED||PIGLIN_BRUTE|ZOMBIE_VILLAGER||BOGGED:
+        on player dies by:husk||stray||ZOMBIFIED_PIGLIN||PIGLIN||WITHER_SKELETON||DROWNED||PIGLIN_BRUTE|ZOMBIE_VILLAGER||BOGGED|PARCHED:
         - sidebar remove
         - flag <player> combo:0
         - announce "Death at <player.location.simple>"
@@ -590,7 +601,7 @@ NemesisMake:
                 - if <[Ability]> matches Totem && <context.damager.item_in_offhand> matches air:
                     - equip <entry[NCreate].created_npc> offhand:totem_of_undying
                 - else if <[Ability]> matches Mounted && <entry[NCreate].created_npc.eye_location.find_blocks[air].within[2.5].size> >= 8 && <entry[NCreate].created_npc.eye_location.find_spawnable_blocks_within[2.5].size> >= 4:
-                    - mount <entry[NCreate].created_npc>|<list[spider|chicken|ZOMBIE_HORSE|SKELETON_HORSE|HORSE].random> <entry[NCreate].created_npc.location>
+                    - mount <entry[NCreate].created_npc>|<script[AllEnchants].data_key[Mounts].random> <entry[NCreate].created_npc.location>
                 - else if <[Ability]> matches Sneaky:
                     - sneak <entry[NCreate].created_npc> fake
                 - else if <[Ability]> matches NoKnockback:
@@ -667,45 +678,45 @@ NemesisBuff:
         - if <context.damager.item_in_hand> matches *_sword||*_axe && <util.random_chance[50]> && <npc.item_in_hand.enchantment_map.is_truthy.not>:
             - define modifier <util.random.int[1].to[5]>
             - define RNGEnchant <script[AllEnchants].data_key[Enchants].get[NormalMelee].random>
-            - equip <context.damager> hand:<context.damager.item_in_hand>[enchantments=<[RNGEnchant]>,<[modifier]>]
+            - equip <context.damager> hand:<context.damager.item_in_hand.with[enchantments=<[RNGEnchant]>,<[modifier]>]>
             - narrate "<&4><context.damager.name> got the enchant of <&e><[RNGEnchant]> <&4>with a level of <&e><[modifier]><&4> on their main hand!"
             - flag server <context.damager>Hand:<context.damager.item_in_hand>
         - if <context.damager.item_in_hand> matches bow && <util.random_chance[50]> && <npc.item_in_hand.enchantment_types.is_truthy.not>:
             - define modifier <util.random.int[1].to[5]>
             - define RNGEnchant <script[AllEnchants].data_key[Enchants].get[bow].random>
-            - equip <context.damager> hand:<context.damager.item_in_hand>[enchantments=<[RNGEnchant]>,<[modifier]>]
+            - equip <context.damager> hand:<context.damager.item_in_hand.with[enchantments=<[RNGEnchant]>,<[modifier]>]>
             - narrate "<&4><context.damager.name> got the enchant of <&e><[RNGEnchant]> <&4>with a level of <&e><[modifier]><&4> on their main hand!"
             - flag server <context.damager>Hand:<context.damager.item_in_hand>
         - if <util.random_chance[50]> && <context.damager.equipment.get[3].enchantment_types.is_truthy.not>:
                 - if <context.damager.equipment.get[3]> matches air:
-                    - equip <context.damager> chest:<list[leather_chestplate|chainmail_chestplate|golden_chestplate|iron_chestplate|diamond_chestplate|netherite_chestplate|AIR].random>
+                    - equip <context.damager> chest:<script[AllEnchants].data_key[Armor_Type].get[Chestplate].random>
                 - define modifier <util.random.int[1].to[5]>
                 - define RNGEnchant <script[AllEnchants].data_key[Enchants].get[Armor].get[Chestplate].random>
-                - equip <context.damager> chest:<context.damager.equipment.get[3]>[enchantments=<[RNGEnchant]>,<[modifier]>]
+                - equip <context.damager> chest:<context.damager.equipment.get[3].with[enchantments=<[RNGEnchant]>,<[modifier]>]>
                 - narrate "<&4><context.damager.name> got the enchant of <&e><[RNGEnchant]> <&4>with a level of <&e><[modifier]><&4> on their chestplate!"
                 - flag server <context.damager>Chestplate:<context.damager.equipment.get[3]>
         - if <util.random_chance[50]> && <context.damager.equipment.get[2].enchantment_types.is_truthy.not>:
                 - if <context.damager.equipment.get[2]> matches air:
-                    - equip <context.damager> legs:<list[leather_leggings|chainmail_leggings|golden_leggings|iron_leggings|diamond_leggings|netherite_leggings|AIR].random>
+                    - equip <context.damager> legs:<script[AllEnchants].data_key[Armor_Type].get[Leggings].random>
                 - define modifier <util.random.int[1].to[5]>
                 - define RNGEnchant <script[AllEnchants].data_key[Enchants].get[Armor].get[Leggings].random>
-                - equip <context.damager> legs:<context.damager.equipment.get[2]>[enchantments=<[RNGEnchant]>,<[modifier]>]
+                - equip <context.damager> legs:<context.damager.equipment.get[2].with[enchantments=<[RNGEnchant]>,<[modifier]>]>
                 - narrate "<&4><context.damager.name> got the enchant of <&e><[RNGEnchant]> <&4>with a level of <&e><[modifier]><&4> on their leggings!"
                 - flag server <context.damager>Leggings:<context.damager.equipment.get[2]>
         - if <util.random_chance[50]> && <context.damager.equipment.get[4].enchantment_types.is_truthy.not>:
                 - if <context.damager.equipment.get[4]> matches air:
-                    - equip <context.damager> head:<list[leather_helmet|chainmail_helmet|golden_helmet|iron_helmet|diamond_helmet|netherite_helmet|creeper_head|zombie_head|piglin_head|dragon_head|skeleton_skull|wither_skeleton_skull|carved_pumpkin|player_head|air].random>
+                    - equip <context.damager> head:<script[AllEnchants].data_key[Armor_Type].get[HelmetAndCosmetic].random>
                 - define modifier <util.random.int[1].to[5]>
                 - define RNGEnchant <script[AllEnchants].data_key[Enchants].get[Armor].get[Helmet].random>
-                - equip <context.damager> head:<context.damager.equipment.get[4]>[enchantments=<[RNGEnchant]>,<[modifier]>]
+                - equip <context.damager> head:<context.damager.equipment.get[4].with[enchantments=<[RNGEnchant]>,<[modifier]>]>
                 - narrate "<&4><context.damager.name> got the enchant of <&e><[RNGEnchant]> <&4>with a level of <&e><[modifier]><&4> on their helmet!"
                 - flag server <context.damager>Helmet:<context.damager.equipment.get[4]>
         - if <util.random_chance[50]> && <context.damager.equipment.get[1].enchantment_types.is_truthy.not>:
                 - if <context.damager.equipment.get[1]> matches air:
-                     - equip <context.damager> boots:<list[leather_boots|chainmail_boots|golden_boots|iron_boots|diamond_boots|netherite_boots|AIR].random>
+                     - equip <context.damager> boots:<script[AllEnchants].data_key[Armor_Type].get[Boots].random>
                 - define modifier <util.random.int[1].to[5]>
                 - define RNGEnchant <script[AllEnchants].data_key[Enchants].get[Armor].get[Boots].random>
-                - equip <context.damager> boots:<context.damager.equipment.get[1]>[enchantments=<[RNGEnchant]>,<[modifier]>]
+                - equip <context.damager> boots:<context.damager.equipment.get[1].with[enchantments=<[RNGEnchant]>,<[modifier]>]>
                 - narrate "<&4><context.damager.name> got the enchant of <&e><[RNGEnchant]> <&4>with a level of <&e><[modifier]><&4> on their boots!"
                 - flag server <context.damager>Boots:<context.damager.equipment.get[1]>
 
@@ -721,7 +732,7 @@ NemesisBuff:
                     - equip <context.damager> offhand:totem_of_undying
                     - flag <context.damager> <[Ability]>
                 - else if <[Ability]> matches Mounted && <context.damager.eye_location.find_blocks[air].within[2.5].size> >= 8 && <context.damager.eye_location.find_spawnable_blocks_within[2.5].size> >= 4:
-                    - mount <context.damager>|<list[spider|chicken|ZOMBIE_HORSE|SKELETON_HORSE|HORSE].random> <context.damager.location>
+                    - mount <context.damager>|<script[AllEnchants].data_key[Mounts].random> <context.damager.location>
                 - else if <[Ability]> matches Sneaky:
                     - sneak <context.damager> fake
                     - flag <context.damager> <[Ability]>
@@ -1133,7 +1144,7 @@ NemesisAntiBoatMount:
     debug: false
     type: world
     events:
-        on NPC_flagged:AntiBoatMount enters boat:
+        on NPC_flagged:AntiBoatMount enters *_boat:
         - determine passively cancelled
         - foreach <npc.location.find_players_within[15]> as:p:
             - ratelimit <[p]> 15s
@@ -1361,6 +1372,8 @@ NemesisSneaky:
             - cast SPEED amplifier:0 duration:infinite <npc>
         - else if <npc.item_in_offhand> matches shield:
             - cast slow amplifier:0 duration:infinite <npc>
+        - else if <npc.item_in_hand> matches mace:
+            - cast jump amplifier:0 duration:infinite <npc>
         - if <npc.has_flag[Sneaky]>:
             - wait 0.1s
             - if <util.random_chance[90]>:
@@ -1373,7 +1386,7 @@ NemesisSneaky:
         - if <npc.has_flag[Totem]> && <npc.item_in_offhand> matches air:
             - equip <npc> offhand:totem_of_undying
         - if <npc.has_flag[Mounted]> && <util.random_chance[90]> && <context.location.find_spawnable_blocks_within[2.5].size> >= 4 && <context.location.above[1].find_blocks[air].within[2.5].size> >= 8:
-            - mount <npc>|<list[spider|chicken|ZOMBIE_HORSE|SKELETON_HORSE|HORSE].random> <context.location> save:Mount
+            - mount <npc>|<script[AllEnchants].data_key[Mounts].random> <context.location> save:Mount
             - adjust <npc.vehicle> owner:<npc>
             - if <npc.vehicle.entity_type> != chicken && <npc.vehicle.entity_type> != spider:
                 - cast SPEED amplifier:<util.random.int[1].to[4]> duration:1000000s <npc.vehicle>
@@ -1386,7 +1399,7 @@ NemesisMounted:
     script:
         - while <npc.is_spawned>:
             - if <util.random_chance[14]> && !<npc.has_flag[Stunned]> && !<npc.is_inside_vehicle>:
-                - foreach <npc.location.find_entities[spider|chicken|ZOMBIE_HORSE|SKELETON_HORSE|HORSE].within[3.5]> as:Mount:
+                - foreach <npc.location.find_entities[<script[AllEnchants].data_key[Mounts]>].within[3.5]> as:Mount:
                     - if <npc.can_see[<[Mount]>]> && <[Mount].eye_location.above.find_blocks[air].within[1].size> >= 2:
                         - mount <npc>|<[Mount]>
                         - foreach stop
@@ -1431,6 +1444,10 @@ NemesisGenericAttack:
         - ratelimit <npc> 4t
         - if <npc.has_flag[Stun]>:
             - flag server <npc>target:<npc.sentinel.chasing> expire:5s
+            - stop
+        - if <npc.has_flag[ShulkerBlast]> && <util.random_chance[5]>:
+            - playsound sound:entity.shulker.shoot <npc.location>
+            - spawn shulker_bullet <npc.eye_location> target:<player>
         - if <npc.has_flag[Sniper]> && <util.random_chance[5]> && <npc.eye_location.distance[<context.entity.eye_location>]> >= 23:
             - ratelimit <npc> 4s
             - narrate "<&c><npc.name> is about to snipe you!"
@@ -1584,11 +1601,16 @@ NemesisSpawn:
                     - spawn <[RandomNemesis]> <[p].location.add[<[px]>,<[py]>,<[pz]>]>
                     - narrate "<&c>Careful <[p].name>! A Nemesis has spawned near you!" targets:<[p]>
                 - else:
-                    - narrate "<&4>There are no Nemeses in the database. Die to husk/stray/bogged/drowned/wither skeleton/piglin/pigman type mobs to generate a Nemesis!" targets:<[p]>
+                    - narrate "<&4>There are no Nemeses in the database. Die to husk/stray/bogged/parched/drowned/wither skeleton/piglin/pigman type mobs to generate a Nemesis!" targets:<[p]>
             - ratelimit <[p]> 10s
             - if <[p].location.find_npcs_within[22].size> == 0:
                 - sidebar remove
 #                - flag <player> NemesisNear expire:2m
+        - ratelimit server 1m
+        - foreach <server.flag[NemesisList]> as:nemesis:
+            - if <server.npcs> !contains <[nemesis]>:
+                - flag server NemesisList:<server.flag[NemesisList].exclude[<[nemesis]>]>
+
 
 ConvertItem:
     type: item
@@ -1728,13 +1750,14 @@ PoisonBombAssignment:
         - if <server.flag[<npc>target].location.line_of_sight[<npc.eye_location>]> && !<npc.has_flag[Stunned]>:
             - define Poison <server.flag[<npc>target].location>
             - spawn AREA_EFFECT_CLOUD <[Poison]> save:ColorCloud
-            - adjust <entry[ColorCloud].spawned_entity> particle_color:green
+            - adjust <entry[ColorCloud].spawned_entity> color:green
             - wait 3s
             - repeat 26:
                 - foreach <[Poison].find.living_entities.within[3]> as:entity:
                     - if <[entity]> != <npc> && <[entity].exists>:
                         - cast POISON <[entity]> amplifier:0 duration:8s
                 - wait 1s
+            - remove <entry[ColorCloud].spawned_entity>
         on damaged:
         - trigger name:proximity state:true radius:20
 
@@ -1754,13 +1777,14 @@ WitherBombAssignment:
         - if <server.flag[<npc>target].location.line_of_sight[<npc.eye_location>]> && !<npc.has_flag[Stunned]>:
             - define Wither <server.flag[<npc>target].location>
             - spawn AREA_EFFECT_CLOUD <[Wither]> save:ColorCloud
-            - adjust <entry[ColorCloud].spawned_entity> particle_color:black
+            - adjust <entry[ColorCloud].spawned_entity> color:black
             - wait 3s
             - repeat 26:
                 - foreach <[Wither].find.living_entities.within[3]> as:entity:
                     - if <[entity]> != <npc> && <[entity].exists>:
                         - cast WITHER <[entity]> amplifier:0 duration:8s
                 - wait 1s
+            - remove <entry[ColorCloud].spawned_entity>
         on damaged:
         - trigger name:proximity state:true radius:20
 
@@ -1779,13 +1803,14 @@ HungerBombAssignment:
         - if <server.flag[<npc>target].location.line_of_sight[<npc.eye_location>]> && !<npc.has_flag[Stunned]>:
             - define Hunger <server.flag[<npc>target].location>
             - spawn AREA_EFFECT_CLOUD <[Hunger]> save:ColorCloud
-            - adjust <entry[ColorCloud].spawned_entity> particle_color:lime
+            - adjust <entry[ColorCloud].spawned_entity> color:lime
             - wait 3s
             - repeat 26:
                 - foreach <[Hunger].find.living_entities.within[3]> as:entity:
                     - if <[entity]> != <npc> && <[entity].exists>:
                         - cast HUNGER <[entity]> amplifier:0 duration:8s
                 - wait 1s
+            - remove <entry[ColorCloud].spawned_entity>
         on damaged:
         - trigger name:proximity state:true radius:20
 
@@ -1927,7 +1952,7 @@ ReinforcementMelee:
         - if <player.gamemode> == Survival && <util.random_chance[24]> && <player.eye_location.line_of_sight[<npc.eye_location>]> && !<npc.has_flag[Stunned]>:
            - define Amount <util.random.int[1].to[3]>
            - repeat <[Amount]>:
-                - if <npc.entity_type> matches stray|husk|bogged:
+                - if <npc.entity_type> matches stray|husk|bogged|parched:
                     - spawn husk <npc.location> target:<server.flag[<npc>target]>
                 - else if <npc.entity_type> matches zombie_villager:
                     - spawn zombie_villager <npc.location> target:<server.flag[<npc>target]>
@@ -1976,6 +2001,8 @@ ReinforcementRanged:
                         - equip <entry[Ranged].spawned_entity> hand:bow
                 - else if <npc.entity_type> matches BOGGED:
                     - spawn bogged <npc.location> target:<server.flag[<npc>target]>
+                - else if <npc.entity_type> matches Parched:
+                    - spawn parched <npc.location> target:<server.flag[<npc>target]>
                 - else:
                     - spawn stray <npc.location> target:<server.flag[<npc>target]>
            - narrate "<&c><npc.name> called in ranged reinforcements!"
