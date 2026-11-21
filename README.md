@@ -30,7 +30,7 @@ Purpur documentation: https://purpurmc.org/docs/purpur/configuration/
 
 If you choose Purpur and you want drakes, scroll down to phantoms (or type ctrl + f) and enable mounting and controlling them. You will need another plugin to ride them (will be listed).
 
-Currently (4/29/2024), the Dynamic Enemy System supports 1.20.4. 1.20.6 should be the final minor version for 1.20, and eventually 1.20.4 support will be dropped for 1.20.6. Previous major/minor versions (e.g. 1.19, 1.18.2) *may* work, but will NOT be supported by me. Future major versions will be supported. The Dynamic Enemy System will probably just work out of the box on these newer versions thanks to Denizen's backwards compatibility. Otherwise, very little code maintenance will be needed by me.
+Currently (11/20/2026), the Dynamic Enemy System supports 1.21.11+. ~~1.20.6 should be the final minor version for 1.20, and eventually 1.20.4 support will be dropped for 1.20.6.~~ Previous major/minor versions (e.g. 1.19, 1.18.2) *may* work, but will NOT be supported by me. Future major versions will be supported. The Dynamic Enemy System will probably just work out of the box on these newer versions thanks to Denizen's backwards compatibility. Otherwise, very little code maintenance will be needed by me.
 
 ## Server Plugins
 
@@ -44,12 +44,15 @@ These plugins are REQUIRED for the Dynamic Enemy System to work. Upload these fi
 
 LAST DENIZEN BUILD FOR 1.20.4: https://ci.citizensnpcs.co/job/Denizen/1804/
 
+**Depenizen** (used for linking the Denizen and Sentinel plugin): https://ci.citizensnpcs.co/view/All/job/Depenizen/
+
 
 
 **Citizens** (NPCs, which is what the Nemeses are): https://ci.citizensnpcs.co/job/Citizens2/
 
 LAST CITIZENS BUILD FOR 1.20.4: https://ci.citizensnpcs.co/job/Citizens2/3382/
 
+LAST CITIZENS BUILD FOR 1.21.11: https://ci.citizensnpcs.co/job/Citizens2/4250
 
 
 **Sentinel** (NPC combat and AI): https://ci.citizensnpcs.co/job/Sentinel/
@@ -92,7 +95,7 @@ Husks/strays/pigman/piglin type mobs will have weapons, armor, and classes assoc
 
 To view all Nemeses on the server, do **/npc list** (make sure you gave yourself /op). When starting a new world, die to 5 monsters (more if you have friends on) to generate new Nemeses. Once you have done so, you can run the command **/ex despawn <server.npcs>** and get started on surviving.
 
-If you need to select a Nemesis for whatever reason, look at them and do **/npc sel** or type out their ID in **/npc list** and do **/npc sel (id)**. With a Nemesis selected, you can despawn them (**/npc despawn**), teleport them to you (**/npc tphere**), teleport yourself to them (**/npc tp**), permanently kill them (**/sentinel kill**), etc. 
+If you need to select a Nemesis for whatever reason, look at them and do **/npc sel** or type out their ID in **/npc list** and do **/npc sel (id)**. With a Nemesis selected, you can despawn them (**/npc despawn**), teleport them to you (**/npc tphere**), teleport yourself to them (**/npc tp**), view their equipment **(/npc equip)**, view their inventory **(/npc inventory)**, view their stats **(/sentinel stats)**, view their info **(/sentinel info)** permanently kill them (**/sentinel kill**), etc. 
 
 **NEVER USE /npc remove OR CLICK IT IN THE MENU.** If you no longer want a particular Nemesis, run **/sentinel kill**
 
@@ -116,12 +119,13 @@ Modify the server difficulty with /difficulty if you think it is too easy. By de
 
 # Enemy Classes
 
-There are 5 enemy class types:
+There are 6 enemy class types:
 1. Swordsman (Warrior): Just a regular random sword, nothing else. Mobs will have Speed 1 if they are a Swordsman.
 2. Spearman (Hunter): Equipped with a trident. May shoot tridents at you when afar. Will melee when up-close.
 3. Axeman (Savage): Dual-axe wielder. Counter attacks all frontal melee attacks. **Stun (right click) them to do safely attack them.** You can also melee attack them from behind without stunning.
-4. Shieldsman (Defender): Holds a sword in their main hand, a shield in their off hand. Mobs will have Slowness 1 if they are a Shieldsman. Blocks ALL frontal melee attacks. **Frontal stuns will not work**. Attack from behind, use ranged attacks, or whatever else at your disposal to hurt them.
+4. Shieldsman (Defender): Holds a spear (sword in older versions of the Dynamic Enemy System) in their main hand, a shield in their off hand. Mobs will have Slowness 1 if they are a Shieldsman. Blocks ALL frontal melee attacks. **Frontal stuns will not work**. Attack from behind, use ranged attacks, or whatever else at your disposal to hurt them.
 5. Archer (Marksman): Just your typical skeleton/piglin equipped with a bow/crossbow. Nothing special.
+6. Maceman (Olog?): 1.21.11+ server versions only. Wields a mace alongside getting jump boost 1. Still testing how to balance this class and what they should get (maybe strength instead of jump boost?).
 
 I would love to add Ologs from Shadow of War, but they would be a pain to make (it is possible though).
 
@@ -191,6 +195,7 @@ The abilities are:
       - DashStrike (Quickly launches towards you from a long distance, and delievers multi-hit damage. Unstunable when doing this ability, but can still take fall damage)
       - Sniper (Nemesis with a bow/crossbow tries to shoot you with a high velocity arrow from a long distance)
       - Backstabber (Deals 2x damage from hitting an enemy from behind)
+      - ShulkerBlast (Periodically shoots shulker bullets at enemies)
 
 ### Shaming
 
