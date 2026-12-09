@@ -273,6 +273,7 @@ AllEnchants:
       - Andon
       - Antimony
       - Armo
+      - Baldon
       - Bob
       - Branac
       - Bushamp
@@ -294,6 +295,7 @@ AllEnchants:
       - Eulan
       - Evigilo
       - Falastia
+      - Flinya
       - Froror
       - Ganglo
       - Gorlock
@@ -301,6 +303,8 @@ AllEnchants:
       - Gygax
       - Hagederd
       - Hix
+      - Holkem
+      - Ianda
       - Illos
       - Iregge
       - Jacobson
@@ -323,9 +327,11 @@ AllEnchants:
       - Mobarne
       - Moraxis
       - Naomi
+      - Neelon
       - Nyx
       - Odann
       - Olga
+      - Osiris
       - Oxonn
       - Ozark
       - Phylox
@@ -336,7 +342,9 @@ AllEnchants:
       - Quid
       - Quo
       - Quol
+      - Rex
       - Riney
+      - Rhymol
       - Samuel
       - Sana
       - Stino
@@ -351,6 +359,8 @@ AllEnchants:
       - Uma
       - Urdol
       - Urun
+      - Vahn
+      - Vester
       - Vipen
       - Wislow
       - Worcasp
@@ -358,19 +368,25 @@ AllEnchants:
       - Wrex
       - Xan
       - Xerxes
+      - Xylum
       - Yamel
       - Yanzu
       - Yuslaw
       - Zamp
       - Zesh
       Last:
+      - All-Seeing
       - Bladesong
       - Blood Blender
       - Bloodsucker
       - Bloodtears
       - Boulder-Breaker
+      - Chain Eater
+      - Chi Master
+      - Crybaby
       - Deathbringer
       - Eagle-eye
+      - Griefer
       - from Deep Dark
       - from Hell
       - from Nowhere
@@ -381,6 +397,8 @@ AllEnchants:
       - Icesong
       - Ironfist
       - Jaws
+      - Jester
+      - Journey Ender
       - Kings Pawn
       - Kings-blade
       - Manhunter
@@ -391,10 +409,12 @@ AllEnchants:
       - of The Nether
       - of the Water
       - of the Overworld
+      - Powerful
       - Outragous
       - Speedster
       - Stronghand
       - that Endures
+      - that Hunts
       - the Archaic
       - the Assassin
       - the Banana
@@ -429,24 +449,31 @@ AllEnchants:
       - the Nemesis
       - the Nullifier
       - the Outcast
+      - the Old
+      - the Pinata
       - the Powerful
       - the Predator
       - the Promised
+      - the Psycho
       - the Razor
       - the Relentless
       - the Rival
       - the Smart
       - the Strong
+      - the Sucker
       - the Suffering
       - the Terrible
       - the Thief
       - the Throgler
+      - the Undetermined
       - the Unknown
       - the Unseen
+      - the Vortex
       - the Weak
       - the Wise
       - the World Ender
       - Twig Legs
+      - Viper
       - Who Cries
       - Who Hurts
       - Who Sees
@@ -499,6 +526,35 @@ AllEnchants:
       - Hiding can only do so much!
       - You can't hide, nor can you run.
       - Ah, there you are <player.name>.
+      - No one can get away from me!
+      - Hide and seek is it?
+      - You are not going to get away.
+      - I can get to you!
+      - I'll destroy this entire place to reach you!
+      - You can't run from me!
+      - You can't escape me!
+      - Stop hiding behind blocks and fight!
+      - You make too much noise!
+      - I'll mine to get to you!
+      - Where are you?
+      - I can feel it! You are nearby!
+      - <player.name>, come out and fight me!
+      - A few blocks won't stop me!
+      - Do you know how much I'll destroy to get to you?
+      - Are you hiding because you are afraid?
+      - You are there... somewhere.
+      - I'll mine until I'm dead.
+      - It will be no time until I reach you!
+      - Either you come to me, or I'll come to you!
+      - You are in my walls?
+      - This is so obnoxious...
+      - I'm getting even closer!
+      - Oh, I know you're close, <player.name>.
+      - There you are!
+      - I can hear you over there!
+      - This takes so long when you hide!
+      - You place a block, I break a block.
+      - I'm almost done digging!
       HighUp:
       - Get down from there!
       - Hey <player.name>, get down here!
@@ -549,6 +605,32 @@ AllEnchants:
       - Zoning me out? Not on my watch!
       - Tremble and fall down!
       - Go on, tower up, and I'll do my worst!
+      - You can come on down!
+      - You really think a few blocks is going to stop me?
+      - You'll fall, and you won't get up!
+      - You know <player.name>, it's no fun trying to cheat me like that.
+      - I'll swat you right down!
+      - You want to do things your way? I will do things my way!
+      - Get away from there!
+      - Stop acting like a loser!
+      - Surprise!
+      - You think this is fun?
+      - Like you, I have tricks up my sleeve too.
+      - Dumb strategies get dumber counters!
+      - Being up high does not make you mighty!
+      - Alright <player.name>, ready to crash down?
+      - Either you get down here, or I get up there.
+      - A tower won't save you!
+      - Off you go!
+      - Shoo!
+      - You're on there? You'll be off there soon.
+      - Get off!
+      - A few blocks up there is enough to stop me? Please!
+      - Are you going to stop being a coward?
+      - Towering may work against dumb ones, but not me!
+      - I know just a way to force you to me!
+      - I'll catch you <player.name>!
+      - A pillar? Really?
       Adapted:
       - I've seen you do that before!
       - Not gonna work!
@@ -596,6 +678,33 @@ AllEnchants:
       - Wasn't going to work again, <player.name>!
       - You're running out of options <player.name>!
       - You have almost no options left!
+      - I am getting tired of that!
+      - Is this really all you can do?
+      - I'm getting tired of you!
+      - Are you using your brain?
+      - <player.name>, learn to be smarter!
+      - I've had enough of you doing that!
+      - There is nothing else you can do!
+      - I think you are running out of steam!
+      - No you don't!
+      - Not again!
+      - That... really is all you can do?
+      - Stop that!
+      - I was getting annoyed of that!
+      - I think you need to use skill now.
+      - That's too much, <player.name>!
+      - Too many times!
+      - Enough of those!
+      - Do something else instead!
+      - That was getting annoying!
+      - I knew that was coming!
+      - You always do the same thing!
+      - Anyone could see that coming!
+      - Do you like repeating yourself?
+      - Do you know how predictable you are?
+      - OK <player.name>, do something else!
+      - I get it! You only know how to do 1 thing!
+      - Anticipated that!
       Fighting:
       - HA ha weakling!
       - I'll make your heaven harder than hell.
@@ -662,3 +771,43 @@ AllEnchants:
       - Just give it up.
       - It is not looking good... for you.
       - Ready to die, <player.name>?
+      - <player.name>, WATCH THIS!
+      - I wonder how long you'll last?
+      - I sense a death coming soon!
+      - I'm going to give you one!
+      - You won't like what's coming next.
+      - I'm getting tired of fighting you!
+      - I still have plenty of fire in me!
+      - Can you really do this all day?
+      - Bleed for me!
+      - Only victors determine the story of a war.
+      - Are you really as strong as you think?
+      - Suffer!
+      - I will win!
+      - I'll snatch victory from your hands!
+      - I knew <player.name> was always pathetic!
+      - I am more skillful!
+      - I am the better one here!
+      - Just admit your defeat already!
+      - I may accidentally kill you, haha!
+      - I believe you underestimated me.
+      - This is it!
+      - Do you want to die miserably, or horribly?
+      - You suck!
+      - The advantage is mine!
+      - This will go one way: my way!
+      - Gee, <player.name> is totally strong! NOT!
+      - You don't even deserve a name!
+      - I will go down in history. You won't!
+      - This is a fight to death.
+      - I'll kill you if it's the last thing I do!
+      - I'll get the last laugh!
+      - Are you regretting fighting me yet?
+      - Scum!
+      - I respect Glow Squids more than you!
+      - You are doomed!
+      - <player.name>, look behind you for 3 seconds.
+      - There is a reason I am a threat.
+      - No one fights like me!
+      - I am too much for you!
+      - Are you ready for death?
