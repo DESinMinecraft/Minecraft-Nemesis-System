@@ -2,7 +2,7 @@ OrcGruntEquip:
     debug: false
     type: world
     events:
-        on husk||stray||ZOMBIFIED_PIGLIN||PIGLIN||WITHER_SKELETON||PIGLIN_BRUTE||DROWNED|ZOMBIE_VILLAGER||BOGGED|PARCHED spawns:
+        on husk||stray||ZOMBIFIED_PIGLIN||PIGLIN||WITHER_SKELETON||PIGLIN_BRUTE||DROWNED|ZOMBIE_VILLAGER||BOGGED|PARCHED|FROSTBITE spawns:
         - define headgear <script[AllEnchants].data_key[Armor_Type].get[Helmet].random>
         - if <[headgear]> !matches air:
 
@@ -57,7 +57,7 @@ OrcGruntEquip:
                     - define modifier <util.random.int[1].to[5]>
                     - equip <context.entity> boots:<item[<[bootgear]>].with[enchantments=<script[AllEnchants].data_key[Enchants].get[Armor].get[Boots].random>,<[modifier]>]>
 
-        - if <context.entity> matches husk|piglin|ZOMBIFIED_PIGLIN|piglin_brute|ZOMBIE_VILLAGER:
+        - if <context.entity> matches husk|piglin|ZOMBIFIED_PIGLIN|piglin_brute|ZOMBIE_VILLAGER|FrostBite:
             - if <util.random_chance[10]>:
                 - random:
                     - mount <context.entity>|chicken <context.location>
@@ -139,7 +139,7 @@ OrcGruntSpearThrow:
     debug: false
     type: world
     events:
-        on husk||ZOMBIFIED_PIGLIN||PIGLIN||WITHER_SKELETON||STRAY||PIGLIN_BRUTE|ZOMBIE_VILLAGER|BOGGED|parched targets entity:
+        on husk||ZOMBIFIED_PIGLIN||PIGLIN||WITHER_SKELETON||STRAY||PIGLIN_BRUTE|ZOMBIE_VILLAGER|BOGGED|parched|FrostBite targets entity:
 #        - if <context.target.is_player> && <context.entity.has_flag[Convert]>:
 #            - determine passively cancelled
         - if <context.entity.item_in_hand> matches trident:
@@ -227,7 +227,7 @@ PlayerStunAttack:
     debug: false
     type: world
     events:
-        on player right clicks husk|stray|iron_golem|spider|creeper|ZOMBIFIED_PIGLIN|ZOMBIE_VILLAGER|PIGLIN|MAGMA_CUBE|WITHER_SKELETON|NPC|PIGLIN_BRUTE|DROWNED|ENDERMAN|BOGGED|PARCHED:
+        on player right clicks husk|stray|iron_golem|spider|creeper|ZOMBIFIED_PIGLIN|ZOMBIE_VILLAGER|PIGLIN|MAGMA_CUBE|WITHER_SKELETON|NPC|PIGLIN_BRUTE|DROWNED|ENDERMAN|BOGGED|PARCHED|FrostBite:
         - ratelimit <player> 2s
         - if <player.item_in_hand> matches iron_ingot || <player.item_in_offhand> matches iron_ingot:
             - stop
@@ -382,6 +382,7 @@ PlayerDoubleJump:
         after player walks flagged:DoubleJump.enabled|!DoubleJump.can_fly:
         - ratelimit <player> 1t
         - stop if:<player.gamemode.equals[creative]>
+        - stop if:<player.gamemode.equals[spectator]>
         - stop if:<context.new_location.y.is_more_than_or_equal_to[<context.old_location.y>]>
         - flag <player> DoubleJump.can_fly
         - adjust <player> can_fly:false
@@ -402,10 +403,6 @@ PlayerDoubleJump:
         after player unequips elytra:
         - flag <player> DoubleJump.enabled
         - adjust <player> can_fly:true
-        on player changes gamemode to spectator:
-        - wait 2t
-        - adjust <player> can_fly:true
-        - adjust <player> flying:true
         on player flagged:Wraith.ShadowStrider.Attack.Impenetrable.Activated damaged:
         - playsound sound:ENTITY_ITEM_BREAK <player.location> pitch:1.5
         - narrate "<&1>Your Impenetrable ability blocked an attack!"
@@ -473,7 +470,7 @@ BackStabAttack:
     debug: false
     type: world
     events:
-        on player damages husk||ZOMBIFIED_PIGLIN||PIGLIN||WITHER_SKELETON||PIGLIN_BRUTE||NPC||DROWNED|ZOMBIE_VILLAGER:
+        on player damages husk||ZOMBIFIED_PIGLIN||PIGLIN||WITHER_SKELETON||PIGLIN_BRUTE||NPC||DROWNED|ZOMBIE_VILLAGER|FrostBite:
         - if <context.entity.is_npc>:
             - if <npc.health_percentage> <= 18:
                 - sidebar set title:<&e><&sp><context.entity.name><&sq>s<&sp>Abilities "values:<&a>HP: <&a><&o><npc.health.round>/<npc.health_max.round><&sp><&3><&n><&l>CAN<&sp>BE<&sp>SHAMED|<&b><&n>Abilities:" players:<player>
@@ -516,7 +513,7 @@ NemesisMake:
     debug: false
     type: world
     events:
-        on player dies by:husk||stray||ZOMBIFIED_PIGLIN||PIGLIN||WITHER_SKELETON||DROWNED||PIGLIN_BRUTE|ZOMBIE_VILLAGER||BOGGED|PARCHED:
+        on player dies by:husk||stray||ZOMBIFIED_PIGLIN||PIGLIN||WITHER_SKELETON||DROWNED||PIGLIN_BRUTE|ZOMBIE_VILLAGER||BOGGED|PARCHED|FrostBite:
         - sidebar remove
         - flag <player> combo:0
         - announce "Death at <player.location.simple>"
@@ -681,7 +678,25 @@ NemesisBuff:
             - equip <context.damager> hand:<context.damager.item_in_hand.with[enchantments=<[RNGEnchant]>,<[modifier]>]>
             - narrate "<&4><context.damager.name> got the enchant of <&e><[RNGEnchant]> <&4>with a level of <&e><[modifier]><&4> on their main hand!"
             - flag server <context.damager>Hand:<context.damager.item_in_hand>
-        - if <context.damager.item_in_hand> matches bow && <util.random_chance[50]> && <npc.item_in_hand.enchantment_types.is_truthy.not>:
+        - if <context.damager.item_in_hand> matches mace && <util.random_chance[50]> && <npc.item_in_hand.enchantment_map.is_truthy.not>:
+            - define modifier <util.random.int[1].to[5]>
+            - if <util.random_chance[75]>:
+                - define RNGEnchant <script[AllEnchants].data_key[Enchants].get[Mace].random>
+            - else:
+                - define RNGEnchant <script[AllEnchants].data_key[Enchants].get[NormalMelee].random>
+            - equip <context.damager> hand:<context.damager.item_in_hand.with[enchantments=<[RNGEnchant]>,<[modifier]>]>
+            - narrate "<&4><context.damager.name> got the enchant of <&e><[RNGEnchant]> <&4>with a level of <&e><[modifier]><&4> on their main hand!"
+            - flag server <context.damager>Hand:<context.damager.item_in_hand>
+        - if <context.damager.item_in_hand> matches trident && <util.random_chance[50]> && <npc.item_in_hand.enchantment_map.is_truthy.not>:
+            - define modifier <util.random.int[1].to[5]>
+            - if <util.random_chance[75]>:
+                - define RNGEnchant <script[AllEnchants].data_key[Enchants].get[Trident].random>
+            - else:
+                - define RNGEnchant <script[AllEnchants].data_key[Enchants].get[NormalMelee].random>
+            - equip <context.damager> hand:<context.damager.item_in_hand.with[enchantments=<[RNGEnchant]>,<[modifier]>]>
+            - narrate "<&4><context.damager.name> got the enchant of <&e><[RNGEnchant]> <&4>with a level of <&e><[modifier]><&4> on their main hand!"
+            - flag server <context.damager>Hand:<context.damager.item_in_hand>
+        - if <context.damager.item_in_hand> matches bow|crossbow && <util.random_chance[50]> && <npc.item_in_hand.enchantment_map.is_truthy.not>:
             - define modifier <util.random.int[1].to[5]>
             - define RNGEnchant <script[AllEnchants].data_key[Enchants].get[bow].random>
             - equip <context.damager> hand:<context.damager.item_in_hand.with[enchantments=<[RNGEnchant]>,<[modifier]>]>
@@ -1144,7 +1159,7 @@ NemesisAntiBoatMount:
     debug: false
     type: world
     events:
-        on NPC_flagged:AntiBoatMount enters *_boat:
+        on entity_flagged:AntiBoatMount enters *_boat:
         - determine passively cancelled
         - foreach <npc.location.find_players_within[15]> as:p:
             - ratelimit <[p]> 15s
@@ -1442,12 +1457,12 @@ NemesisGenericAttack:
     events:
         on sentinel npc attacks:
         - ratelimit <npc> 4t
-        - if <npc.has_flag[Stun]>:
+        - if <npc.has_flag[Stunned]>:
             - flag server <npc>target:<npc.sentinel.chasing> expire:5s
             - stop
         - if <npc.has_flag[ShulkerBlast]> && <util.random_chance[5]>:
             - playsound sound:entity.shulker.shoot <npc.location>
-            - spawn shulker_bullet <npc.eye_location> target:<player>
+            - spawn shulker_bullet <npc.eye_location> target:<context.entity>
         - if <npc.has_flag[Sniper]> && <util.random_chance[5]> && <npc.eye_location.distance[<context.entity.eye_location>]> >= 23:
             - ratelimit <npc> 4s
             - narrate "<&c><npc.name> is about to snipe you!"
@@ -1462,7 +1477,7 @@ NemesisGenericAttack:
             - else:
                 - shoot ARROW origin:<npc.eye_location> destination:<context.entity.eye_location> speed:19 spread:<npc.sentinel.accuracy> shooter:<npc>
             - playeffect effect:RED_DUST special_data:1.5|red at:<npc.eye_location.points_between[<context.entity.eye_location>]> offset:0.1 quantity:1
-            - playsound sound:ITEM_CROSSBOW_SHOOT <player.location> volume:5.5 pitch:0.65
+            - playsound sound:ITEM_CROSSBOW_SHOOT <context.entity.location> volume:5.5 pitch:0.65
             - narrate "<&c><npc.name> sniped you!"
 
         on sentinel npc has no more targets:
@@ -1696,7 +1711,7 @@ HuskStopTransformingInWater:
     debug: false
     type: world
     events:
-        on husk|NPC transforms because:DROWNED:
+        on husk|NPC|FrostBite transforms because:DROWNED:
         - determine passively cancelled
         - hurt 4 <context.entity> cause:drowning
         - if <context.entity.is_npc>:
@@ -1747,7 +1762,7 @@ PoisonBombAssignment:
         - attack
         on attack:
         - determine passively cancelled
-        - if <server.flag[<npc>target].location.line_of_sight[<npc.eye_location>]> && !<npc.has_flag[Stunned]>:
+        - if <server.has_flag[<npc>target]> && <server.flag[<npc>target].location.line_of_sight[<npc.eye_location>]> && !<npc.has_flag[Stunned]>:
             - define Poison <server.flag[<npc>target].location>
             - spawn AREA_EFFECT_CLOUD <[Poison]> save:ColorCloud
             - adjust <entry[ColorCloud].spawned_entity> color:green
@@ -1774,7 +1789,7 @@ WitherBombAssignment:
         - attack
         on attack:
         - determine passively cancelled
-        - if <server.flag[<npc>target].location.line_of_sight[<npc.eye_location>]> && !<npc.has_flag[Stunned]>:
+        - if <server.has_flag[<npc>target]> && <server.flag[<npc>target].location.line_of_sight[<npc.eye_location>]> && !<npc.has_flag[Stunned]>:
             - define Wither <server.flag[<npc>target].location>
             - spawn AREA_EFFECT_CLOUD <[Wither]> save:ColorCloud
             - adjust <entry[ColorCloud].spawned_entity> color:black
@@ -1800,7 +1815,7 @@ HungerBombAssignment:
         - attack
         on attack:
         - determine passively cancelled
-        - if <server.flag[<npc>target].location.line_of_sight[<npc.eye_location>]> && !<npc.has_flag[Stunned]>:
+        - if <server.has_flag[<npc>target]> && <server.flag[<npc>target].location.line_of_sight[<npc.eye_location>]> && !<npc.has_flag[Stunned]>:
             - define Hunger <server.flag[<npc>target].location>
             - spawn AREA_EFFECT_CLOUD <[Hunger]> save:ColorCloud
             - adjust <entry[ColorCloud].spawned_entity> color:lime
@@ -1828,7 +1843,7 @@ BreakBlockAssignment:
         - ratelimit <npc> 4s
         - if !<player.location.line_of_sight[<npc.eye_location>]> && <player.gamemode> == Survival && <npc.location.find_blocks_flagged[BlockPlaced].within[5].size> > 0:
  #           - if <player.location.add[0,-1,0].material> !matches obsidian || <player.location.add[0,-1,0].material> !matches bedrock:
-            - if <util.random_chance[80]>:
+            - if <util.random_chance[25]>:
                 - narrate "<&c><npc.name>: <script[AllEnchants].parsed_key[Quotes.Digging].random>"
             - ~break <npc.location.find_blocks_flagged[BlockPlaced].within[5].first>
         - else if ( !<player.location.line_of_sight[<npc.eye_location>]> || !<player.eye_location.line_of_sight[<npc.eye_location>]> ) && <player.gamemode> == Survival && <player.location.y.sub[<npc.location.y>]> >= -1 && <player.location.y.sub[<npc.location.y>]> <= 1 && !<player.location.find_path[<npc.location>].is_truthy>:
@@ -1844,6 +1859,10 @@ BreakBlockAssignment:
                 - if <util.random_chance[25]>:
                     - narrate "<&c><npc.name>: <script[AllEnchants].parsed_key[Quotes.Digging].random>"
                 - ~break <npc.cursor_on_solid>
+        - else if <util.random_chance[20]> && <player.location.distance[<npc.eye_location>]> <= 5 && <player.location.below> !matches bedrock|obsidian|water|lava|air && !<player.location.find_path[<npc.location>].is_truthy> && <player.location.below.line_of_sight[<npc.eye_location>]> && <player.gamemode> == Survival:
+            - if <util.random_chance[25]>:
+                - narrate "<&c><npc.name>: <script[AllEnchants].parsed_key[Quotes.Digging].random>"
+            - ~break <player.location.below>
         - else:
             - ~walk <npc> <player.location>
             - look <npc> <player.eye_location> duration:1s
@@ -1851,7 +1870,8 @@ BreakBlockAssignment:
         - trigger name:proximity state:true radius:8.5
         on dig:
         - flag <context.location> BlockPlaced:!
-        - adjust <context.location> coreprotect_log_removal:[user=<npc.name>;material=<context.material>]
+        - if <server.plugins.contains_any_text[CoreProtect]>:
+            - adjust <context.location> coreprotect_log_removal:[user=<npc.name>;material=<context.material>]
 
 
 PlayerHighUpAssignment:
@@ -1909,7 +1929,7 @@ PlaceBlockAssignment:
         - if <util.random_chance[25]> && <player.gamemode> == Survival && <npc.has_flag[ThrowEnderPearl]> && ( <player.location.y.sub[<npc.location.y>]> <= -3 || <player.location.y.sub[<npc.location.y>]> >= 3 ) && <npc.can_see[<player>]> && !<player.location.find_path[<npc.location>].is_truthy>:
             - look <npc> <server.flag[<npc>target].eye_location> duration:0.2s
             - ~shoot ender_pearl speed:1 spread:<npc.sentinel.accuracy.mul[50]> origin:<npc.eye_location> shooter:<npc>
-        - if <util.random_chance[99]> && <player.gamemode> == Survival && <player.location.y.sub[<npc.location.y>]> <= -2 && <npc.location.below> !matches air|water|lava && !<player.location.find_path[<npc.location>].is_truthy>:
+        - if <util.random_chance[99]> && <player.gamemode> == Survival && <player.location.y.sub[<npc.location.y>]> <= -2 && <npc.location.below> !matches air|water|lava|bedrock|obsidian && !<player.location.find_path[<npc.location>].is_truthy>:
            - ~break <npc.location.below>
         - if <player.gamemode> == Survival && <npc.eye_location.center.find_blocks[!air].within[1.1].size> == 4:
            - if <util.random_chance[25]>:
@@ -1919,24 +1939,45 @@ PlaceBlockAssignment:
            - if <npc.age.exists> && <npc.is_baby>:
                - wait 3t
                - modifyblock <npc.location.below> dirt
-               - adjust <npc.location.below> coreprotect_log_placement:[user=<npc.name>;material=dirt]
+               - playsound sound:block.gravel.place <npc.location>
+               - if <server.plugins.contains_any_text[CoreProtect]>:
+                    - adjust <npc.location.below> coreprotect_log_placement:[user=<npc.name>;material=dirt]
            - else:
                - modifyblock <npc.location> dirt
-               - adjust <npc.location> coreprotect_log_placement:[user=<npc.name>;material=dirt]
+               - playsound sound:block.gravel.place <npc.location>
+               - if <server.plugins.contains_any_text[CoreProtect]>:
+                    - adjust <npc.location> coreprotect_log_placement:[user=<npc.name>;material=dirt]
         - else if <util.random_chance[66]> && <player.gamemode> == Survival && <player.location.y.sub[<npc.location.y>]> >= 5 && <npc.eye_location.above> matches air && <npc.location.find_blocks[!air|water|lava].within[1].is_truthy> && !<player.location.find_path[<npc.location>].is_truthy>:
            - adjust <npc> velocity:0,0.53,0
            - wait 1t
            - if <npc.age.exists> && <npc.is_baby>:
                - wait 3t
                - modifyblock <npc.location.below> dirt
-               - adjust <npc.location.below> coreprotect_log_placement:[user=<npc.name>;material=dirt]
+               - playsound sound:block.gravel.place <npc.location>
+               - if <server.plugins.contains_any_text[CoreProtect]>:
+                    - adjust <npc.location.below> coreprotect_log_placement:[user=<npc.name>;material=dirt]
            - else:
                - modifyblock <npc.location> dirt
-               - adjust <npc.location> coreprotect_log_placement:[user=<npc.name>;material=dirt]
-        - else if <util.random_chance[85]> && <npc.eye_location.above> !matches air|water|lava && <player.gamemode> == Survival && !<player.location.find_path[<npc.location>].is_truthy>:
+               - playsound sound:block.gravel.place <npc.location>
+               - if <server.plugins.contains_any_text[CoreProtect]>:
+                    - adjust <npc.location> coreprotect_log_placement:[user=<npc.name>;material=dirt]
+        - else if <util.random_chance[85]> && <npc.eye_location.above> !matches air|water|lava|bedrock|obsidian && <player.gamemode> == Survival && !<player.location.find_path[<npc.location>].is_truthy>:
             - ~break <npc.eye_location.above>
         - else if <npc.location> !matches air|water|lava:
            - adjust <npc> velocity:0,0.53,0
+       # - else if <util.random_chance[100]> && <player.gamemode> == Survival && !<player.location.find_path[<npc.location>].is_truthy> && ( <player.location.find_path[<npc.location.above[2]>].is_truthy> || <player.location.find_path[<npc.location.above[3]>].is_truthy> ) && <npc.location.above[2].find_blocks[!air|water|lava].within[1].size> >= 1 && ( !<npc.age.exists> || !<npc.is_baby> ):
+          # - announce hey
+          # - define oldlocation <npc.location>
+           #- repeat 2:
+           #     - modifyblock <npc.location> dirt
+           #     - adjust <npc> velocity:0,0.53,0
+           #     - wait 2t
+           #     - playsound sound:block.gravel.place <npc.location>
+           #- define randomair <[oldlocation].find_blocks[air].within[1.1].random>
+           #- look <npc> <[randomair]>
+           #- modifyblock <[randomair]> dirt
+           #- playsound sound:block.gravel.place <npc.location>
+
         on damaged:
         - trigger name:proximity state:true radius:11
 
@@ -1958,6 +1999,8 @@ ReinforcementMelee:
                     - spawn zombie_villager <npc.location> target:<server.flag[<npc>target]>
                 - else if <npc.entity_type> matches drowned:
                     - spawn drowned <npc.location> target:<server.flag[<npc>target]>
+                - else if <npc.entity_type> matches FrostBite:
+                    - spawn FrostBite <npc.location> target:<server.flag[<npc>target]>
                 - else if <npc.entity_type> matches piglin_brute|zombified_piglin:
                     - spawn <npc.entity_type> <npc.location> target:<server.flag[<npc>target]>
                 - else if <npc.entity_type> matches piglin:
@@ -2128,11 +2171,12 @@ Terrorize:
             - cast slow <npc> amplifier:5 duration:1s
             - wait 1s
             - narrate "<&c><npc.name> used Terrorize! A horde of monsters approaches!"
-            - foreach <npc.location.find_entities[monster].within[22]> as:entity:
-                 - adjust <[entity]> last_hurt_by:<server.flag[<npc>target]>
-                 - attack <[entity]> target:<server.flag[<npc>target]>
-                 - if <[loop_index]> >= 10:
-                     - stop
+            - if <server.has_flag[<npc>target]>:
+                - foreach <npc.location.find_entities[monster].within[22]> as:entity:
+                    - adjust <[entity]> last_hurt_by:<server.flag[<npc>target]>
+                    - attack <[entity]> target:<server.flag[<npc>target]>
+                    - if <[loop_index]> >= 10:
+                        - stop
         on damaged:
         - trigger name:proximity state:true radius:22
 
@@ -2173,7 +2217,7 @@ LassoTarget:
         on move proximity:
         - determine passively cancelled
         - ratelimit <npc> 5s
-        - if <util.random_chance[25]> && <npc.location.distance[<server.flag[<npc>target].location>]> >= 7 && ( <server.flag[<npc>target].eye_location.line_of_sight[<npc.eye_location>]> || <server.flag[<npc>target].location.line_of_sight[<npc.location>]> ):
+        - if <util.random_chance[25]> && <npc.location.distance[<server.flag[<npc>target].location>]> >= 6.5 && ( <server.flag[<npc>target].eye_location.line_of_sight[<npc.eye_location>]> || <server.flag[<npc>target].location.line_of_sight[<npc.location>]> ):
             - narrate "<&c><npc.name> is preparing their lasso!"
             - cast slow <npc> duration:1s amplifier:6
             - repeat 10:
